@@ -1,7 +1,7 @@
 services:
   app:
     build: ./src-app
-    command: gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:${FLASK_INTERNAL_PORT} app:app
+    command: gunicorn -w 4 -b 0.0.0.0:${FLASK_INTERNAL_PORT} app:app
     environment:
       - PORT=${FLASK_INTERNAL_PORT}
     expose:
